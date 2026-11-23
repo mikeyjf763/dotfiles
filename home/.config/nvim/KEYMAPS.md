@@ -118,7 +118,7 @@ i| `$` | Jump to end of line |
 
 | Keymap | Mode | Action |
 |---|---|---|
-| `<space>ff` | normal | Find files in current directory |
+| `<space>ff` | normal | Find files from the repository root (or current directory outside a repo), including ignored/hidden files except `.git` and `node_modules` |
 | `<space>fg` | normal | Live grep — search text across all files |
 | `<space>fb` | normal | List open buffers |
 | `<space>fh` | normal | Search Neovim help tags |
