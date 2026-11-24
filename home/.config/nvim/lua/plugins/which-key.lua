@@ -34,6 +34,7 @@ return {
       { "<leader>g", group = "  git" },
       { "<leader>l", group = "  lsp" },
       { "<leader>u", group = "  undo" },
+      { "<leader>m", group = "  markdown" },
       { "<leader>o", group = "  obsidian" },
 
       -- ── General ─────────────────────────────────────────────────────
@@ -94,6 +95,8 @@ return {
       { "]b",         desc = "Next buffer" },
       { "<leader>bp", desc = "Pick buffer" },
 
+      -- ── Markdown ────────────────────────────────────────────────────
+      { "<leader>mt", desc = "Toggle Markdown rendering" },
       -- ── Undo tree ────────────────────────────────────────────────────
       { "<leader>uu", desc = "Toggle undo tree" },
 

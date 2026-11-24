@@ -21,7 +21,7 @@ Search this file with `Cmd+F` — every keymap has its own line with a plain-Eng
 - [Comment.nvim](#commentnvim)
 - [Undo Tree](#undo-tree)
 - [Obsidian Notes](#obsidian-notes)
-- [Treesitter](#treesitter)
+- [Markdown](#markdown)
 - [Plugin Manager (lazy.nvim)](#plugin-manager-lazynvim)
 - [Useful Built-in Commands](#useful-built-in-commands)
 - [Installed Plugins](#installed-plugins)
@@ -325,6 +325,14 @@ Update the vault path in `lua/plugins/obsidian.lua` to match where your vault ac
 
 **Wikilink completion:** inside `[[` in insert mode, the completion menu will suggest note titles automatically.
 
+
+## Markdown
+
+`render-markdown.nvim` renders Markdown in the same editable buffer. Insert mode shows raw Markdown; use this toggle to switch rendered display on or off for the current buffer.
+
+| Keymap | Mode | Action |
+|---|---|---|
+| `<space>mt` | normal | Toggle rendered Markdown for this buffer |
 
 ## Treesitter
 
