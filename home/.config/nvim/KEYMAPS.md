@@ -328,11 +328,15 @@ Update the vault path in `lua/plugins/obsidian.lua` to match where your vault ac
 
 ## Markdown
 
-`render-markdown.nvim` renders Markdown in the same editable buffer. Insert mode shows raw Markdown; use this toggle to switch rendered display on or off for the current buffer.
+You have two preview styles:
+
+- `render-markdown.nvim` decorates the editable Neovim buffer. `<space>mt` toggles those decorations.
+- `markdown-preview.nvim` opens a full HTML preview in your browser when you enter a Markdown file. The preview is read-only; edit the source in Neovim and the browser updates live. `<space>mp` toggles the browser preview.
 
 | Keymap | Mode | Action |
 |---|---|---|
-| `<space>mt` | normal | Toggle rendered Markdown for this buffer |
+| `<space>mt` | normal | Toggle in-buffer Markdown rendering |
+| `<space>mp` | normal | Toggle the live browser preview |
 
 ## Treesitter
 
@@ -371,7 +375,8 @@ Mostly automatic (syntax highlighting + indentation) — no keymaps needed for b
 | [gitsigns.nvim](https://github.com/lewis6991/gitsigns.nvim) | Inline git change indicators & hunk actions |
 | [diffview.nvim](https://github.com/sindrets/diffview.nvim) | VSCode-style diff/change review panel |
 | [toggleterm.nvim](https://github.com/akinsho/toggleterm.nvim) | Floating terminal + dedicated lazygit terminal |
-| [render-markdown.nvim](https://github.com/MeanderingProgrammer/render-markdown.nvim) | Rendered markdown preview in buffer |
+| [render-markdown.nvim](https://github.com/MeanderingProgrammer/render-markdown.nvim) | Rendered Markdown decorations in the editable buffer |
+| [markdown-preview.nvim](https://github.com/iamcco/markdown-preview.nvim) | Full live HTML preview in the browser |
 | [nvim-tree.lua](https://github.com/nvim-tree/nvim-tree.lua) | File explorer tree |
 | [which-key.nvim](https://github.com/folke/which-key.nvim) | Keymap popup — shows available keys after a prefix |
 | [undotree](https://github.com/mbbill/undotree) | Visual undo history tree |

@@ -97,6 +97,7 @@ return {
 
       -- ── Markdown ────────────────────────────────────────────────────
       { "<leader>mt", desc = "Toggle Markdown rendering" },
+      { "<leader>mp", desc = "Toggle browser Markdown preview" },
       -- ── Undo tree ────────────────────────────────────────────────────
       { "<leader>uu", desc = "Toggle undo tree" },
 
