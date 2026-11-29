@@ -166,6 +166,10 @@ in
   # Deploy the custom layout that selects the md-files-search reader mod.
   home.file.".config/herdr-app/layouts/main-markdown.json".source =
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.config/herdr-app/layouts/main-markdown.json";
+
+  # Carry the old machine's Herdr appearance (Grove dark, Paper light).
+  home.file.".config/herdr-app/settings.json".source =
+    config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.config/herdr-app/settings.json";
   home.file.".config/zed/settings.json".source =
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.config/zed/settings.json";
   home.file.".claude/settings.json".source =
