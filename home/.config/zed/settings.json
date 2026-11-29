@@ -1,5 +1,10 @@
 // Zed settings
 {
+  "autosave": {
+    "after_delay": {
+      "milliseconds": 1000
+    }
+  },
   "ui_font_family": ".SystemUIFont",
   "buffer_font_family": ".ZedMono",
   "project_panel": {
@@ -25,6 +30,17 @@
   "theme": {
     "mode": "system",
     "light": "One Light",
-    "dark": "Rosé Pine Moon"
+    "dark": "Gruvbox Dark Soft"
+  },
+  "agent_servers": {
+    "Oh My Pi": {
+      "default_config_options": {
+        "model": "github-copilot/gpt-6-luna"
+      },
+      "type": "custom",
+      // Use the stable Homebrew path when Zed is launched from Finder.
+      "command": "/opt/homebrew/bin/omp",
+      "args": ["acp", "--yolo"]
+    }
   }
 }

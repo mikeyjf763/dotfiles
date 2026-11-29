@@ -6,15 +6,15 @@ local appearance = wezterm.gui.get_appearance()
 config.color_scheme = appearance:find("Dark")
   and "Rosé Pine Moon (Gogh)"
   or "One Light (Gogh)"
-config.font = wezterm.font("FiraCode Nerd Font")
+config.font = wezterm.font("Hack Nerd Font")
 config.font_size = 15.0
-config.window_background_opacity = 0.8
-config.macos_window_background_blur = 50
+config.window_background_opacity = appearance:find("Dark") and 0.8 or 1.0
+config.macos_window_background_blur = appearance:find("Dark") and 50 or 0
 -- The native/fancy tab bar follows macOS chrome instead of color_scheme.
 -- Render tabs with the selected light/dark scheme so they match the panes.
 config.use_fancy_tab_bar = false
-config.hide_tab_bar_if_only_one_tab = true
-config.window_decorations = "RESIZE"
+config.hide_tab_bar_if_only_one_tab = false
+config.window_decorations = "TITLE | RESIZE"
 
 -- Herdr 0.9.1 follows the xterm color-scheme report, which this older
 -- WezTerm build does not emit. Send the standard report whenever WezTerm
@@ -45,7 +45,9 @@ wezterm.on("window-focus-changed", function(window)
   local text_hsb, opacity
   if not window:is_focused() then
     text_hsb = UNFOCUSED_FOREGROUND_TEXT_HSB
-    opacity = UNFOCUSED_WINDOW_BACKGROUND_OPACITY
+    if window:get_appearance():find("Dark") then
+      opacity = UNFOCUSED_WINDOW_BACKGROUND_OPACITY
+    end
   end
 
   -- Only write when one of the two values we own actually changes; a redundant

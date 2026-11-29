@@ -13,11 +13,45 @@ workspace_picker = "prefix+w"
 goto             = "prefix+g"
 copy_mode  = "prefix+y"  # herdr's copy-mode entry key; copy-mode's own internal keys (v/space select, y/Enter copy, q/Esc cancel) aren't configurable
 
+[[keys.command]]
+key = "prefix+m"
+type = "plugin_action"
+command = "herdr.markdown-viewer.preview"
+description = "Preview selected Markdown file"
+
+[[keys.command]]
+key = "prefix+f"
+type = "plugin_action"
+command = "herdr-file-viewer.open-file-viewer"
+description = "Open file viewer beside current pane"
+
+[[keys.command]]
+key = "prefix+shift+f"
+type = "plugin_action"
+command = "herdr-file-viewer.open-file-viewer-tab"
+description = "Open file viewer in a tab"
+
+[[keys.command]]
+key = "prefix+d"
+type = "plugin_action"
+command = "herdr-file-viewer.open-file-viewer-at"
+description = "Open file viewer at a directory"
+
+[[keys.command]]
+key = "prefix+alt+d"
+type = "plugin_action"
+command = "herdr-file-viewer.open-file-viewer-at-tab"
+description = "Open file viewer at a directory in a tab"
+
 [ui]
 # Agents panel order: explicit choice of "spaces" (grouped by space, the default) over "priority".
 agent_panel_sort = "spaces"
 
+show_agent_labels_on_pane_borders = false
 [theme]
 auto_switch = true
 dark_name = "rose-pine"
 light_name = "one-light"
+
+[ui.toast]
+delivery = "system"

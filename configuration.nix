@@ -16,7 +16,7 @@
     NSGlobalDomain = {
       KeyRepeat = 2;          # fast key repeat
       InitialKeyRepeat = 15;  # short delay before repeat
-      _HIHideMenuBar = true;  # auto-hide the menu bar
+      _HIHideMenuBar = false;  # keep the menu bar visible
       AppleShowAllExtensions = true;
     };
     dock.autohide = true;
@@ -45,6 +45,12 @@
   };
   homebrew = {
     enable = true;
+    taps = [
+      {
+        name = "can1357/tap";
+        trusted = true; # required for third-party taps in Homebrew 6+
+      }
+    ];
     onActivation.cleanup = "zap";  # remove anything not listed here
     onActivation.autoUpdate = true;
     onActivation.extraFlags = [ "--force" ];
@@ -54,6 +60,9 @@
       "glab"       # GitLab CLI
       "azure-cli"
       "bat"
+      "git-delta" # styled diffs in the Herdr file viewer
+      "glow"       # rendered Markdown previews in Herdr
+      "can1357/tap/omp"
     ];
     # Claude Code is intentionally NOT a cask - it's installed by bootstrap.sh
     # via Anthropic's self-updating installer into ~/.local/bin. Managing it
@@ -61,6 +70,7 @@
     casks = [
       "alt-tab"
       "wezterm"
+      "herdr-app" # Herdr desktop app (separate from the herdr CLI formula)
       "obsidian"
       "shottr"
       "handy"

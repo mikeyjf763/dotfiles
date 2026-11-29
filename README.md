@@ -13,12 +13,12 @@ If you find a bug, please open a GitHub Issue using the bug report template.
 
 Running the switch builds:
 
-- System settings (dark mode, key repeat, dock, Finder, trackpad)
-- Homebrew apps (casks and CLI tools)
+- System settings (dark mode, key repeat, always-visible menu bar, dock, Finder, trackpad)
+- Homebrew apps (casks and CLI tools, including Oh My Pi/OMP)
 - Nix user packages (ripgrep, fd, fzf, jq, lazygit, Neovim, Node.js, Hack Nerd Font)
 - Shell (zsh, aliases, starship prompt)
 - Editor (Neovim config: lazy.nvim, Mason-managed LSP/completion, Telescope, Obsidian integration, rose-pine moon theme)
-- Terminal (WezTerm config with the rose-pine moon theme and dimmed unfocused windows)
+- Terminal (WezTerm switches between Rosé Pine Moon in dark mode and One Light in light mode, keeps light mode opaque, and shows native macOS window controls with the tab bar always visible)
 - Agent configs (Claude, Codex, opencode all share one AGENTS.md)
 - Optional Pi theme and local extensions, generic UI settings and model overrides, plus pinned third-party Pi packages for orchestration, web access, browser automation, questions, and memory
 
@@ -108,9 +108,15 @@ That means every time you switch, Homebrew removes any package or cask on your m
 If you already have Homebrew stuff installed that isn't in that list, the first switch will uninstall it.
 Read through `brews` and `casks` before you run `bootstrap.sh` or `rebuild.sh` for the first time, and add anything you want to keep.
 
-**About `herdr`:** it's in the `brews` list.
-It's a real public Homebrew formula (`brew info herdr` finds it in homebrew-core, no tap needed), so it will install fine.
-If you don't use it, just remove it from `brews` in your copy.
+**About `herdr`:** the `herdr` CLI is in the `brews` list; the separate Herdr desktop app is the `herdr-app` cask.
+The [Markdown Viewer plugin](https://github.com/arvindparmar-me/herdr-markdown-viewer) renders a selected Markdown path in a right split using `glow` (also declared in Homebrew). After applying the config, install it with `herdr plugin install arvindparmar-me/herdr-markdown-viewer`, then run `herdr server reload-config`.
+The [File Viewer plugin](https://github.com/smarzban/herdr-file-viewer) adds a read-only tree, filename search, and project-content search. After applying the config, install its pinned v1.18.0 release with `herdr plugin install smarzban/herdr-file-viewer --ref v1.18.0`, then run `herdr server reload-config`.
+The `prefix+...` shortcuts are for Herdr's terminal/TUI client, not the desktop app's native Files panel. In the viewer terminal, press bare `f` to fuzzy-find a filename or `s` to search project contents; `Enter` opens a match. `prefix+f` opens beside the current pane, `prefix+shift+f` in a tab, and `prefix+d` / `prefix+alt+d` prompt for a root in a split / tab. `glow`, `git-delta`, and `bat` style Markdown, diffs, and code; all three are in Homebrew declarations.
+Herdr plugins are user runtime state and their installed code is intentionally not tracked in this repo.
+The local desktop Files mod (`~/.config/herdr-app/mods/md-files-search`) adds Markdown review notes: with **Notes** enabled in Read mode, highlight text and start typing. **Enter** saves a highlighted inline note; **Esc** cancels. Notes attach to the passage without repeating its Markdown source.
+Each new note starts with a new pending **Agent N**, defaulting to **omp** with **Luna** (`github-copilot/gpt-6-luna`). Its dropdown shows a quiet model/harness summary; the gear beside each agent opens per-agent settings with installed harness choices, model presets and a custom model field. Settings apply to every note assigned to that agent. Reassigning or cancelling a note removes unused pending agents, so moving a second note back to Agent 1 lets the next note use Agent 2. Existing assigned agents keep their numbers and settings.
+**Send to agents** opens one background agent tab per non-empty group, using that group’s selected harness and model; grouping is determined only by explicit assignments. There is no automatic harness fallback. Accepted groups’ notes are cleared, and a successful batch resets the pending-agent list. Failed or unconfirmed handoffs retain unsent notes. Agents return proposed edits and answers rather than race-write the shared document.
+Notes and pending assignments persist in `~/.config/herdr-app/shared.json`, keyed by machine and file path. These local mod changes are runtime state, not managed by this repo.
 
 **Heads-up:**
 
@@ -134,6 +140,10 @@ If you don't use it, just remove it from `brews` in your copy.
 The files under `home/` are the real files - editing them here is editing your live config, no rebuild needed to see the change in your editor.
 `home.nix` uses `mkOutOfStoreSymlink` to point paths like `~/.config/nvim` straight at `home/.config/nvim` in this repo, so the two never drift out of sync.
 You only run `./rebuild.sh` when you change something that isn't just a symlinked file, like a package list or a system default.
+
+## Oh My Pi (OMP)
+
+The [`omp` CLI](https://github.com/can1357/oh-my-pi) is installed from its official Homebrew tap (`can1357/tap/omp`). The tap's formula installs the release binary with SHA-256 verification. Dotfiles install the CLI but do not manage OMP settings or runtime data; those remain local.
 
 ## Optional Pi configuration
 
@@ -290,7 +300,7 @@ Home Manager deliberately does not manage `~/.pi/agent` itself, or Pi authentica
 
 The first time you launch `nvim`, it bootstraps [lazy.nvim](https://github.com/folke/lazy.nvim) by cloning plugins from GitHub.
 That needs network access once; after that it's offline.
-Neovim and WezTerm both use the rose-pine moon theme.
+Neovim uses Gruvbox dark; HerdR is configured for Rosé Pine in dark mode and One Light in light mode. WezTerm uses Rosé Pine Moon in dark mode and switches to One Light in macOS light mode.
 Most of Neovim's LSP servers install themselves via Mason the first time you open a matching filetype; that also needs network access once, and requires Node.js (declared in `home.nix`).
 
 ## License

@@ -368,7 +368,7 @@ Mostly automatic (syntax highlighting + indentation) — no keymaps needed for b
 
 | Plugin | Purpose |
 |---|---|
-| [onedarkpro.nvim](https://github.com/olimorris/onedarkpro.nvim) | Colorscheme (One Light variant, matches WezTerm) |
+| [gruvbox.nvim](https://github.com/ellisonleao/gruvbox.nvim) | Colorscheme (Gruvbox dark, hard contrast) |
 | [telescope.nvim](https://github.com/nvim-telescope/telescope.nvim) | Fuzzy finder for files/text/buffers/help |
 | [bufferline.nvim](https://github.com/akinsho/bufferline.nvim) | Compact top bar for open buffers |
 | [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter) | Better syntax highlighting & indentation |
