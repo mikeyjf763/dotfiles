@@ -33,3 +33,7 @@ result-*
 
 # Lavish review artifacts are local session state, not dotfiles
 .lavish/
+
+# Desktop mod dependencies and generated preview caches remain local.
+/home/.config/herdr-app/**/node_modules/
+/home/.config/herdr-app/**/.cache/

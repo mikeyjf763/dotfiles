@@ -170,6 +170,51 @@ in
   # Carry the old machine's Herdr appearance (Grove dark, Paper light).
   home.file.".config/herdr-app/settings.json".source =
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.config/herdr-app/settings.json";
+
+  home.file.".config/herdr-app/themes/grove.json".source =
+    config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.config/herdr-app/themes/grove.json";
+  home.file.".config/herdr-app/layouts/herdr-skillshare.json".source =
+    config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.config/herdr-app/layouts/herdr-skillshare.json";
+  home.file.".config/herdr-app/layouts/herdr-skillshare.png".source =
+    config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.config/herdr-app/layouts/herdr-skillshare.png";
+
+  home.file.".config/herdr-app/mods/spaces-grove".source =
+    config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.config/herdr-app/mods/spaces-grove";
+  home.file.".config/herdr-app/mods/skillshare".source =
+    config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.config/herdr-app/mods/skillshare";
+  home.file.".config/herdr-app/mods/reader".source =
+    config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.config/herdr-app/mods/reader";
+  home.file.".config/herdr-app/mods/gitview".source =
+    config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.config/herdr-app/mods/gitview";
+  home.file.".config/herdr-app/mods/gitview-agents".source =
+    config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.config/herdr-app/mods/gitview-agents";
+  home.file.".config/herdr-app/mods/gitview-ask".source =
+    config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.config/herdr-app/mods/gitview-ask";
+  home.file.".config/herdr-app/mods/gitview-diff".source =
+    config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.config/herdr-app/mods/gitview-diff";
+  home.file.".config/herdr-app/mods/gitview-keys".source =
+    config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.config/herdr-app/mods/gitview-keys";
+  home.file.".config/herdr-app/mods/gitview-mark".source =
+    config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.config/herdr-app/mods/gitview-mark";
+  home.file.".config/herdr-app/mods/gitview-sidebar".source =
+    config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.config/herdr-app/mods/gitview-sidebar";
+  home.file.".config/herdr-app/mods/gitview-tab".source =
+    config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.config/herdr-app/mods/gitview-tab";
+  home.file.".config/herdr-app/mods/gitview-tracing".source =
+    config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.config/herdr-app/mods/gitview-tracing";
+
+  # These copied runtime engines target Apple Silicon macOS.
+  home.file.".local/bin/herdr-gitview".source =
+    config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.config/herdr-app/mods/gitview/bin/herdr-gitview";
+  home.file.".local/bin/skillshare".source =
+    config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.config/herdr-app/mods/skillshare/bin/skillshare";
+
+
+  home.activation.herdrRenderer = config.lib.dag.entryAfter [ "writeBoundary" "linkGeneration" ] ''
+    export PATH="${pkgs.nodejs}/bin:$PATH"
+    cd "${dotfiles}/home/.config/herdr-app/mods/reader/renderer"
+    run ${pkgs.nodejs}/bin/npm ci --no-audit --no-fund
+  '';
   home.file.".config/zed/settings.json".source =
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.config/zed/settings.json";
   home.file.".claude/settings.json".source =

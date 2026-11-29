@@ -1,0 +1,5 @@
+{
+  "bin": "herdr-gitview",
+  "herdr_app": "herdr-app",
+  "hc": "hc"
+}
