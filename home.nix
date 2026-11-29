@@ -158,6 +158,10 @@ in
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.config/nvim";
   home.file.".config/herdr".source =
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.config/herdr";
+
+  # Keep the authored Herdr desktop mod in dotfiles and deploy it independently.
+  home.file.".config/herdr-app/mods/md-files-search".source =
+    config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.config/herdr-app/mods/md-files-search";
   home.file.".config/zed/settings.json".source =
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.config/zed/settings.json";
   home.file.".claude/settings.json".source =
