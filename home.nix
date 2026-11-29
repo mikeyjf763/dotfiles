@@ -162,6 +162,10 @@ in
   # Keep the authored Herdr desktop mod in dotfiles and deploy it independently.
   home.file.".config/herdr-app/mods/md-files-search".source =
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.config/herdr-app/mods/md-files-search";
+
+  # Deploy the custom layout that selects the md-files-search reader mod.
+  home.file.".config/herdr-app/layouts/main-markdown.json".source =
+    config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.config/herdr-app/layouts/main-markdown.json";
   home.file.".config/zed/settings.json".source =
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.config/zed/settings.json";
   home.file.".claude/settings.json".source =
