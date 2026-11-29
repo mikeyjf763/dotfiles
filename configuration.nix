@@ -74,6 +74,7 @@
       "obsidian"
       "shottr"
       "handy"
+      "vorssaint" # menu bar toolkit; portable preferences are linked by Home Manager
     ];
   };
 }

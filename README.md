@@ -119,6 +119,9 @@ Each new note starts with a new pending **Agent N**, defaulting to **omp** with 
 **Send to agents** opens one background agent tab per non-empty group, using that group’s selected harness and model; grouping is determined only by explicit assignments. There is no automatic harness fallback. Accepted groups’ notes are cleared, and a successful batch resets the pending-agent list. Failed or unconfirmed handoffs retain unsent notes. Agents return proposed edits and answers rather than race-write the shared document.
 Notes and pending assignments persist in `~/.config/herdr-app/shared.json`, keyed by machine and file path; this per-machine state is not synced by dotfiles.
 
+**About Vorssaint:** Homebrew installs the `vorssaint` cask (Apple Silicon, macOS 14+). Home Manager links `home/.config/vorssaint/settings.plist` to the app's [native settings-file path](https://github.com/vorssaint/vorssaint-utils/blob/main/docs/TROUBLESHOOTING.md#keeping-settings-in-your-dotfiles). Quit and reopen Vorssaint after rebuilding to apply the declared feature choices, shortcuts, notch appearance, and monitor settings. Grant Accessibility, Screen Recording, and other requested permissions separately on each Mac; these cannot be transferred by dotfiles.
+The snapshot excludes clipboard history, text snippets, device calibration, onboarding state, and update bookkeeping. Declared preferences take precedence at each launch; export to a temporary file with `/Applications/Vorssaint.app/Contents/MacOS/Vorssaint --export-settings /tmp/vorssaint-settings.plist` and review changes before updating the tracked snapshot. Do not commit the full export or `~/Library/Application Support/com.vorssaint.utils`, which can contain private clipboard content and snippets.
+
 **Heads-up:**
 
 - `home/AGENTS.md` is my personal agent policy, and `home.nix` installs it for Claude, Codex, and opencode.

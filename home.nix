@@ -217,6 +217,9 @@ in
   '';
   home.file.".config/zed/settings.json".source =
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.config/zed/settings.json";
+  # Vorssaint reads this native settings snapshot at launch; private runtime state stays local.
+  home.file.".config/vorssaint/settings.plist".source =
+    config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.config/vorssaint/settings.plist";
   home.file.".claude/settings.json".source =
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.claude/settings.json";
 
