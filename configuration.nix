@@ -70,6 +70,7 @@
     casks = [
       "alt-tab"
       "wezterm"
+      "google-chrome" # browser used by the Herdr Markdown/Mermaid renderer
       "herdr-app" # Herdr desktop app (separate from the herdr CLI formula)
       "obsidian"
       "shottr"

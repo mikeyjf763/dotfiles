@@ -213,7 +213,7 @@ in
   home.activation.herdrRenderer = config.lib.dag.entryAfter [ "writeBoundary" "linkGeneration" ] ''
     export PATH="${pkgs.nodejs}/bin:$PATH"
     cd "${dotfiles}/home/.config/herdr-app/mods/reader/renderer"
-    run ${pkgs.nodejs}/bin/npm ci --no-audit --no-fund
+    run env PUPPETEER_SKIP_DOWNLOAD=true ${pkgs.nodejs}/bin/npm ci --no-audit --no-fund
   '';
   home.file.".config/zed/settings.json".source =
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.config/zed/settings.json";
@@ -238,6 +238,44 @@ in
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.pi/agent/settings.json";
   home.file.".pi/agent/mcp.json".source =
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.pi/agent/mcp.json";
+
+  # Only authored OMP/Codex settings enter git; credentials and session state stay local.
+  home.file.".omp/agent/config.yml".source =
+    config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.omp/agent/config.yml";
+  home.file.".omp/agent/mcp.json".source =
+    config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.omp/agent/mcp.json";
+  home.file.".codex/config.toml".source =
+    config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.codex/config.toml";
+  home.file.".codex/hooks.json".source =
+    config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.codex/hooks.json";
+
+  # Keep full npm dependency trees: the AXI launchers import sibling modules.
+  home.activation.axiHooks = config.lib.dag.entryAfter [ "writeBoundary" "linkGeneration" ] ''
+    export PATH="${pkgs.nodejs}/bin:$PATH"
+    run ${pkgs.nodejs}/bin/npm install --global --prefix "$HOME/.local" \
+      gh-axi@0.1.30 chrome-devtools-axi@0.1.29 lavish-axi@0.1.52
+  '';
+
+  # Handy writes API keys into its native store, so only portable preferences are linked.
+  home.file."Library/Application Support/com.pais.handy/settings_portable.json".source =
+    config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/Library/Application Support/com.pais.handy/settings_portable.json";
+  home.activation.handySettings = config.lib.dag.entryAfter [ "writeBoundary" "linkGeneration" ] ''
+    run ${pkgs.bash}/bin/bash -eu <<'HANDY_SETTINGS'
+    settings_dir="$HOME/Library/Application Support/com.pais.handy"
+    settings="$settings_dir/settings_store.json"
+    portable="$settings_dir/settings_portable.json"
+    temporary=$(${pkgs.coreutils}/bin/mktemp "$settings_dir/.settings_store.json.XXXXXX")
+    trap '${pkgs.coreutils}/bin/rm -f "$temporary"' EXIT
+    if [ -f "$settings" ]; then
+      ${pkgs.jq}/bin/jq -s '.[0] * .[1]' "$settings" "$portable" > "$temporary"
+    else
+      ${pkgs.jq}/bin/jq '.settings.onboarding_completed = false | .settings.post_process_api_keys = {}' \
+        "$portable" > "$temporary"
+    fi
+    ${pkgs.coreutils}/bin/chmod 600 "$temporary"
+    ${pkgs.coreutils}/bin/mv "$temporary" "$settings"
+    HANDY_SETTINGS
+  '';
 
   home.file.".claude/CLAUDE.md".source =
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/AGENTS.md";

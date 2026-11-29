@@ -1,0 +1,15 @@
+modelRoles:
+  plan: github-copilot/claude-opus-5.5:medium
+  default: github-copilot/claude-opus-5.5
+symbolPreset: nerd
+composer:
+  shape: claude
+theme:
+  dark: titanium
+  light: light
+setupVersion: 3
+dev:
+  autoqaConsent: denied
+defaultThinkingLevel: auto
+update:
+  auto: true

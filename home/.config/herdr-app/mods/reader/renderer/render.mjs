@@ -66,7 +66,7 @@ export async function render({ text, file, root, dark = false, imageFile = false
         try { bytes = await readFile(output); await utimes(output, new Date(), new Date()); } catch {
           const input = path.join(cache, key + '.mmd');
           await writeFile(input, source);
-          await run(process.execPath, [fileURLToPath(new URL('node_modules/@mermaid-js/mermaid-cli/src/cli.js', import.meta.url)), '-i', input, '-o', output, '-t', dark ? 'dark' : 'default', '-b', 'transparent', '-s', '2', '-q'], { timeout: 20000, maxBuffer: 1024 * 1024 });
+          await run(process.execPath, [fileURLToPath(new URL('node_modules/@mermaid-js/mermaid-cli/src/cli.js', import.meta.url)), '-p', fileURLToPath(new URL('puppeteer-config.json', import.meta.url)), '-i', input, '-o', output, '-t', dark ? 'dark' : 'default', '-b', 'transparent', '-s', '2', '-q'], { timeout: 20000, maxBuffer: 1024 * 1024 });
           bytes = await readFile(output);
         }
         // Keep the source with a reused diagram, using mtime as last-used time.
